@@ -3,13 +3,106 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Tell us about yourself, your lifestyle, and food preferences so we can customize a weekly meal plan for you.">
 	<title>Shape Up! | Meal Plan</title>
+	<link rel="stylesheet" href="meals.css">
 </head>
 
 <body>
-	<main>
-	    <h1>Meal Plan</h1>
-		<h2>Under Construction</h2>	    
+	<main class="page-shell">
+		<header class="page-header">
+			<p class="eyebrow">Shape Up!</p>
+			<h1>Meal plan order form</h1>
+			<p>Fill out the form as completely as possible and we will email you a weekly meal plan, customized for you—your lifestyle, your goals, and your personal needs.</p>
+			<p class="required-note"><span aria-hidden="true">*</span> indicates a required entry.</p>
+		</header>
+
+		<form action="#" method="get">
+			<fieldset>
+				<legend>Tell us about yourself</legend>
+				<div class="form-grid">
+					<div class="field">
+						<label for="full-name">Full name <span aria-hidden="true">*</span></label>
+						<input type="text" id="full-name" name="fullName" autocomplete="name" required>
+					</div>
+					<div class="field">
+						<label for="email">Email <span aria-hidden="true">*</span></label>
+						<input type="email" id="email" name="email" autocomplete="email" required>
+					</div>
+					<div class="field">
+						<label for="gender">Gender <span aria-hidden="true">*</span></label>
+						<select id="gender" name="gender" required>
+							<option value="" selected disabled>Select a gender</option>
+							<option value="male">Male</option>
+							<option value="female">Female</option>
+							<option value="non-binary">Non-Binary</option>
+						</select>
+					</div>
+					<div class="field">
+						<label for="height">Height <span aria-hidden="true">*</span></label>
+						<input type="text" id="height" name="height" placeholder="Example: 5ft, 6in" required>
+					</div>
+					<div class="field">
+						<label for="weight">Weight <span aria-hidden="true">*</span></label>
+						<input type="text" id="weight" name="weight" placeholder="Example: 145lbs" required>
+					</div>
+					<div class="field">
+						<label for="age">Age group</label>
+						<select id="age" name="age">
+							<option value="" selected>Select your age</option>
+							<option value="under-18">Under 18</option>
+							<option value="18-34">18–34</option>
+							<option value="35-44">35–44</option>
+							<option value="50-69">50–69</option>
+							<option value="70-plus">70+</option>
+						</select>
+					</div>
+				</div>
+			</fieldset>
+
+			<fieldset>
+				<legend>Lifestyle and goals</legend>
+				<div class="question">
+					<p class="question-title" id="lifestyle-question">Which currently matches your present lifestyle?</p>
+					<div class="choice-list" role="radiogroup" aria-labelledby="lifestyle-question">
+						<label class="choice"><input type="radio" name="lifestyle" value="active"> Active</label>
+						<label class="choice"><input type="radio" name="lifestyle" value="moderate" checked> Moderate</label>
+						<label class="choice"><input type="radio" name="lifestyle" value="sedentary"> Sedentary</label>
+					</div>
+				</div>
+				<div class="question">
+					<p class="question-title" id="goals-question">What are your weight goals?</p>
+					<div class="choice-list" role="radiogroup" aria-labelledby="goals-question">
+						<label class="choice"><input type="radio" name="weightGoal" value="gain"> Gain</label>
+						<label class="choice"><input type="radio" name="weightGoal" value="lose" checked> Lose</label>
+						<label class="choice"><input type="radio" name="weightGoal" value="maintain"> Maintain</label>
+					</div>
+				</div>
+			</fieldset>
+
+			<fieldset>
+				<legend>Food preferences and restrictions</legend>
+				<p class="question-title">Do you have any dietary restrictions? <span class="helper-text">(select all that apply)</span></p>
+				<div class="choice-list">
+					<label class="choice"><input type="checkbox" name="restrictions[]" value="vegetarian"> Vegetarian</label>
+					<label class="choice"><input type="checkbox" name="restrictions[]" value="gluten-free"> Gluten-free</label>
+					<label class="choice"><input type="checkbox" name="restrictions[]" value="kosher"> Kosher</label>
+					<label class="choice"><input type="checkbox" name="restrictions[]" value="low-salt"> Low salt</label>
+					<div class="other-restriction">
+						<label class="choice" for="other-restrictions"><input type="checkbox" id="other-restrictions" name="restrictions[]" value="other"> Other, please explain:</label>
+						<label class="visually-hidden" for="restriction-details">Other dietary restrictions</label>
+						<textarea id="restriction-details" name="restrictionDetails" rows="3" placeholder="Enter any other restrictions"></textarea>
+					</div>
+				</div>
+			</fieldset>
+
+			<fieldset class="button-group">
+				<div class="button-row">
+					<button class="button button-submit" type="submit">Submit</button>
+					<button class="button button-reset" type="reset">Reset</button>
+				</div>
+			</fieldset>
+		</form>
 	</main>
 </body>
 </html>
